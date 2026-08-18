@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>何多福 | 家庭寵物陪伴照顧師</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        petwarm: {
+                            bg: '#F8F4EF',
+                            card: '#FFFFFF',
+                            accent: '#E07A5F',
+                            accentHover: '#C8644A',
+                            green: '#81B29A',
+                            greenHover: '#6D9E86',
+                            dark: '#3D405B',
+                            light: '#F4EFEA',
+                            gold: '#F2CC8F'
+                        }
+                    },
+                    boxShadow: {
+                        'soft-hero': '0 25px 50px -12px rgba(224, 122, 95, 0.25)',
+                        'glow': '0 0 20px rgba(224, 122, 95, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4EFEA;
+            background-image: radial-gradient(#E07A5F 0.6px, transparent 0.6px), radial-gradient(#E07A5F 0.6px, #F4EFEA 0.6px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            background-opacity: 0.08;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 45px -15px rgba(61, 64, 91, 0.1);
+        }
+
+        .btn-bounce:active {
+            transform: scale(0.97);
+        }
+
+        .hero-img-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.75rem;
+        }
+
+        .hero-img-container img {
+            transition: transform 0.5s ease;
+        }
+
+        .hero-img-container:hover img {
+            transform: scale(1.03);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(3deg); }
+        }
+
+        .float-badge {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-petwarm-dark min-h-screen py-6 px-4 flex justify-center items-center">
+
+    <div class="w-full max-w-md mx-auto glass-card rounded-3xl overflow-hidden transition-all duration-300 my-auto p-4 sm:p-5 shadow-2xl relative">
+
+        <!-- 主角何多福 - 核心大版面寫真展示區 -->
+        <div class="relative w-full hero-img-container shadow-soft-hero bg-gradient-to-b from-amber-100/60 to-orange-100/40 border-2 border-white/80">
+            
+            <!-- 大頭照照片 (點擊可查看放大圖) -->
+            <div class="cursor-pointer group relative overflow-hidden aspect-[4/4] sm:aspect-[4/4.2] w-full" onclick="openPhotoModal()" title="點擊檢視何多福清晰寫真">
+                <img id="heroImage" 
+                     src="https://caro9999-cloud.github.io/0818DoDo/Gemini_2.jfif" 
+                     alt="主角何多福 - 家庭寵物陪伴照顧師" 
+                     class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500" 
+                     onerror="this.src='https://placehold.co/600x600/E07A5F/ffffff?text=%E4%BD%95%E5%A4%9A%E7%A6%8F'">
+                
+                <!-- 微暗漸層底罩以突顯文字標籤 -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-80"></div>
+                
+                <!-- 頂部功能快捷按鈕 -->
+                <div class="absolute top-3 left-3 right-3 flex justify-between items-center z-10">
+                    <span class="bg-black/40 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5 float-badge">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        宜蘭地區可預約
+                    </span>
+                    <button onclick="event.stopPropagation(); shareCard();" class="w-9 h-9 bg-white/90 hover:bg-white text-petwarm-dark rounded-full flex items-center justify-center shadow-lg transition-all active:scale-90" title="分享名片">
+                        <i class="fa-solid fa-share-nodes text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- 照片底部主角簡介 overlay -->
+                <div class="absolute bottom-3 left-3 right-3 text-white z-10 flex justify-between items-end">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-2xl font-black tracking-wide text-white drop-shadow-md">何多福</h1>
+                            <span class="bg-amber-400 text-amber-950 text-[10px] font-bold px-2 py-0.5 rounded-md shadow">
+                                🐾 認證陪伴師
+                            </span>
+                        </div>
+                        <p class="text-xs text-amber-100 font-medium mt-0.5 flex items-center gap-1 drop-shadow">
+                            <i class="fa-solid fa-shield-dog text-amber-300"></i> 家庭寵物陪伴照顧師
+                        </p>
+                    </div>
+
+                    <button onclick="event.stopPropagation(); openPhotoModal();" class="w-8 h-8 bg-white/20 hover:bg-white/40 backdrop-blur-md text-white rounded-full flex items-center justify-center text-xs transition-all border border-white/30" title="放大看帥照">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 照顧理念與口語說明 -->
+        <div class="mt-4 bg-gradient-to-br from-amber-50/90 to-rose-50/80 border border-amber-200/70 rounded-2xl p-4 shadow-sm relative">
+            <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-heart-pulse text-rose-500"></i> 照顧理念與陪伴說明
+                </span>
+                <span class="text-[10px] bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-medium">溫暖心靈照顧</span>
+            </div>
+            <p class="text-xs leading-relaxed text-gray-700 font-normal">
+                嗨！我是多福～對我來說，毛孩不只是寵物，更是最親密的家人！當爸爸媽媽工作忙碌或出遠門時，就放心交給我吧！不管是陪貓咪玩耍、帶狗狗開心散步、餵飯洗碗，還是給老孩子特別的溫柔照護，我都用滿滿的愛心陪伴。讓寶貝在最熟悉的家裡，繼續開開心心放鬆做自己！有任何需求都歡迎隨時找我聊聊喔 🐾
+            </p>
+        </div>
+
+        <!-- 社群平台連結 (FB / IG / YT) -->
+        <div class="mt-4">
+            <p class="text-[11px] text-center text-gray-400 font-medium mb-2 tracking-wider uppercase">追蹤多福的日常動態</p>
+            <div class="grid grid-cols-3 gap-2.5">
+                <!-- FB -->
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" 
+                   class="py-2.5 px-3 bg-blue-50/80 hover:bg-blue-600 hover:text-white text-blue-600 rounded-xl flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-sm active:scale-95 border border-blue-100">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                    <span>Facebook</span>
+                </a>
+                <!-- IG -->
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" 
+                   class="py-2.5 px-3 bg-pink-50/80 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white text-pink-600 rounded-xl flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-sm active:scale-95 border border-pink-100">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    <span>Instagram</span>
+                </a>
+                <!-- YT -->
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" 
+                   class="py-2.5 px-3 bg-red-50/80 hover:bg-red-600 hover:text-white text-red-600 rounded-xl flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-sm active:scale-95 border border-red-100">
+                    <i class="fa-brands fa-youtube text-sm"></i>
+                    <span>YouTube</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 核心行動按鈕 -->
+        <div class="mt-4 space-y-2.5">
+            <button onclick="downloadVCard()" 
+                    class="w-full bg-petwarm-accent hover:bg-petwarm-accentHover text-white text-xs font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 btn-bounce">
+                <i class="fa-solid fa-address-card text-sm"></i>
+                儲存多福的聯絡資訊 (vCard)
+            </button>
+
+            <button onclick="openBookingModal()" 
+                    class="w-full bg-petwarm-green hover:bg-petwarm-greenHover text-white text-xs font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 btn-bounce">
+                <i class="fa-regular fa-calendar-check text-sm"></i>
+                線上預約陪伴 / 諮詢
+            </button>
+        </div>
+
+        <!-- 服務項目網格 -->
+        <div class="mt-4 pt-4 border-t border-gray-200/60">
+            <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2.5 flex items-center justify-between">
+                <span>專業服務項目</span>
+                <span class="text-[10px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100">貼心客製化</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 bg-white rounded-xl border border-gray-100 shadow-2xs flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-house-chimney-user text-xs"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">到府陪伴與餵食</span>
+                </div>
+                <div class="p-2.5 bg-white rounded-xl border border-gray-100 shadow-2xs flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-dog text-xs"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">溫和健康散步</span>
+                </div>
+                <div class="p-2.5 bg-white rounded-xl border border-gray-100 shadow-2xs flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-face-smile-beam text-xs"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">分離焦慮減壓</span>
+                </div>
+                <div class="p-2.5 bg-white rounded-xl border border-gray-100 shadow-2xs flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-pills text-xs"></i>
+                    </div>
+                    <span class="font-medium text-gray-700">高齡毛孩特別照護</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 服務區域與按讚集氣區 -->
+        <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center justify-between text-xs text-gray-600">
+            <div class="flex items-center gap-1.5 font-medium">
+                <i class="fa-solid fa-location-dot text-rose-500"></i>
+                <span>服務區域：<strong class="text-petwarm-dark">宜蘭全區及周邊</strong></span>
+            </div>
+            
+            <button onclick="sendLove()" id="loveBtn" class="flex items-center gap-1.5 bg-rose-50 text-rose-600 px-3 py-1.5 rounded-full hover:bg-rose-100 transition-all active:scale-90 border border-rose-100">
+                <i class="fa-solid fa-heart text-rose-500 float-badge"></i>
+                <span id="loveCount" class="font-bold">128</span>
+            </button>
+        </div>
+
+        <!-- 卡片頁尾 -->
+        <div class="mt-4 pt-2 text-center text-[10px] text-gray-400 border-t border-gray-100">
+            © 2026 何多福 家庭寵物陪伴照顧師 | 愛與信任的守護
+        </div>
+    </div>
+
+    <!-- 照片放大檢視 Modal -->
+    <div id="photoModal" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300" onclick="closePhotoModal()">
+        <div class="relative max-w-lg w-full bg-transparent p-2 text-center" onclick="event.stopPropagation()">
+            <button onclick="closePhotoModal()" class="absolute -top-10 right-0 text-white hover:text-amber-300 text-2xl p-2 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img src="https://caro9999-cloud.github.io/0818DoDo/Gemini_2.jfif" alt="何多福大圖展示" class="w-full h-auto rounded-2xl shadow-2xl border-2 border-white/20 max-h-[80vh] object-contain mx-auto">
+            <p class="text-white/90 text-sm font-medium mt-3 flex items-center justify-center gap-2">
+                🐾 主角何多福｜家庭寵物陪伴照顧師
+            </p>
+        </div>
+    </div>
+
+    <!-- 預 outline / 諮詢 Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative transform scale-95 transition-transform duration-300" id="modalContent">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-bold text-petwarm-dark mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-paw text-petwarm-accent"></i> 預約陪伴諮詢
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">請留下您的聯絡資訊與毛孩需求，多福會儘速回覆您。</p>
+            
+            <form onsubmit="handleFormSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">您的姓名</label>
+                    <input type="text" required placeholder="例如：林小姐" class="w-full text-xs p-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-petwarm-accent focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">聯絡電話 / LINE ID</label>
+                    <input type="text" required placeholder="0912-345-678" class="w-full text-xs p-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-petwarm-accent focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">寵物種類與需求</label>
+                    <textarea rows="3" placeholder="例如：柴犬一隻，位在宜蘭市，出國期間需到府餵食散步3天..." class="w-full text-xs p-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-petwarm-accent focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-petwarm-accent hover:bg-petwarm-accentHover text-white text-xs font-bold py-3 rounded-xl shadow-md transition-all mt-2 active:scale-95">
+                    發送預約需求
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 提示通知浮層 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900/90 backdrop-blur-md text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMsg">訊息已發送</span>
+    </div>
+
+    <script>
+        // 愛心按讚邏輯
+        let count = 128;
+        let loved = false;
+        function sendLove() {
+            const countEl = document.getElementById('loveCount');
+            const btn = document.getElementById('loveBtn');
+            if (!loved) {
+                count++;
+                countEl.textContent = count;
+                loved = true;
+                btn.classList.add('bg-rose-100', 'text-rose-700');
+                showToast('感謝您為多福點讚與支持！❤️');
+            } else {
+                count--;
+                countEl.textContent = count;
+                loved = false;
+                btn.classList.remove('bg-rose-100', 'text-rose-700');
+            }
+        }
+
+        // 下載通訊錄名片 (.vcf)
+        function downloadVCard() {
+            const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:何多福
+TITLE:家庭寵物陪伴照顧師
+NOTE:服務區域：宜蘭全區及周邊。專注於提供溫暖且專業的家庭寵物照顧與心靈陪伴服務。
+URL;TYPE=Facebook:https://facebook.com
+URL;TYPE=Instagram:https://instagram.com
+URL;TYPE=YouTube:https://youtube.com
+END:VCARD`;
+
+            const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', '何多福_家庭寵物陪伴照顧師.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('已開始下載通訊錄名片檔案！');
+        }
+
+        // 分享名片連結
+        function shareCard() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '何多福 | 家庭寵物陪伴照顧師',
+                    text: '介紹您一位專業又溫暖的家庭寵物陪伴照顧師：何多福（宜蘭地區服務）',
+                    url: window.location.href,
+                }).catch(() => {});
+            } else {
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showToast('已複製名片連結至剪貼簿！');
+            }
+        }
+
+        // 照片放大檢視 Modal 控制
+        function openPhotoModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 預約諮詢 Modal 控制
+        function openBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 預約表單提交 handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            setTimeout(() => {
+                showToast('預約需求已順利送出，多福會盡快與您聯繫！');
+            }, 300);
+        }
+
+        // Toast 訊息提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
